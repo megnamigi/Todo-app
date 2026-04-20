@@ -1,0 +1,99 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #ffffff;  
+    display: flex;
+    justify-content: center;
+    align-items: center;    
+    height: 100vh;
+}
+.todo-card {
+    margin: 0;
+    width: 377px;
+    height: 290px;
+    padding: 40px;
+    background-color: #ffffff;
+    border-radius: 8px;
+    text-align: center;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    gap: 40px;
+}   
+.h1 {
+    font-size: 28px;
+    margin-bottom: 30px;
+    color: #333;
+}
+.input-group {
+    width: 345px;
+    height: 38px;
+    display: flex;
+    justify-content: start;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+    border-radius: 6px;
+}
+.input-group input {
+    display: flex;
+    width: 280px;
+    height: 38px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 14px;
+    padding: 8px 16px;
+}   
+
+.input-group .add-btn {
+    width: 90px;
+    height: 55px;
+    padding: 8px 16px;
+    background-color: #3C82F6;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    cursor: pointer;
+    gap: 40px;
+   
+}
+.input-group .add-btn:hover {
+    background-color: #3C82F6;
+    color: #E4E4E7; 
+}
+.button-group {
+    display: flex;
+    justify-content: start;
+    align-items: center;
+}   
+.filter-btn {
+    padding: 10px;
+    background-color: #E4E4E7;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    cursor: pointer;
+    gap: 40px;
+    margin-right: 16px;
+}
+.filter-btn:hover {
+    background-color: #3C82F6;
+    color: #E4E4E7;
+}
+.empty-state {
+    margin: 50px;
+    text-align: center;
+    color: #999;
+    font-size: 16px;
+}   
+.footer {
+    margin-top: 50px;
+    text-align: center;
+    color: #999;
+    font-size: 14px;
+}   
+.footer a {
+    color: #3C82F6;
+    text-decoration: none;
+}
+.footer a:hover {
+    text-decoration: underline;
+}   
