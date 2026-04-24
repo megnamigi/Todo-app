@@ -57,7 +57,6 @@ window.deleteTodo = (id) => {
     renderTodos();
 };
 
-
 function updateCount() {
     const completedCount = todos.filter(t => t.completed).length;
     taskCount.innerText = `${completedCount} of ${todos.length} tasks completed`;
@@ -80,3 +79,5 @@ filterBtns.forEach(btn => {
 
 addBtn.onclick = addTodo;
 input.onkeypress = (e) => { if (e.key === 'Enter') addTodo(); };
+
+

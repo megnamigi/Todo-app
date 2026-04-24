@@ -44,28 +44,29 @@ h1 {
 }
 
 .todo-input {
-    flex: 1;
+    display: flex;
     padding: 10px;
     border: 1px solid #ddd;
     border-radius: 6px;
     outline: none;
 }
-
-.todo-card.add-btn {
+    
+    
+.add-btn {
     background-color: #2563eb;
-    color: rgb(175, 174, 174);
+    color: silver
     border: none;
     padding: 10px 16px;
-    border-radius: 6px;
+    border-radius: 1px solid #ddd;
     cursor: pointer;
 }
-.todo-card.add-btn:hover {
+.add-btn:hover {
     background-color: #1e4db7;
     color: silver;
 }
-.todo-card.add-btn:active {
+.add-btn:active {
     background-color: #1a3e8c;
-    color: #dcdcdc;
+    color: white;
 }   
 
 
@@ -77,7 +78,7 @@ h1 {
 
 .filter-btn {
     border: none;
-    background: #bebec0;
+    background: #c6c6cb;
     padding: 5px 15px;
     border-radius: 10px;
     font-size: 13px;
