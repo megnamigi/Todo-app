@@ -2,7 +2,7 @@ const input = document.getElementById('todo-input');
 const addBtn = document.getElementById('add-btn');
 const todoList = document.getElementById('todo-list');
 const taskCount = document.getElementById('task-count');
-const clearBtn = document.getElementById('clear-completed');
+const clearBtn = document.getElementById('empty');
 const filterBtns = document.querySelectorAll('.filter-btn');
 
 let todos = []; 
@@ -51,7 +51,6 @@ window.toggleTodo = (id) => {
     renderTodos();
 };
 
-
 window.deleteTodo = (id) => {
     todos = todos.filter(todo => todo.id !== id);
     renderTodos();
@@ -75,7 +74,6 @@ filterBtns.forEach(btn => {
         renderTodos(btn.dataset.filter);
     };
 });
-
 
 addBtn.onclick = addTodo;
 input.onkeypress = (e) => { if (e.key === 'Enter') addTodo(); };

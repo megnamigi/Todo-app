@@ -2,39 +2,41 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>To-Do List</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div class="container">
+    <div class="todo-box">
         <div class="todo-card">
             <h1>To-Do list</h1>
-            
             <div class="input-group">
-                <input type="text" id="todo-input" placeholder="Add a new task...">
-                <button id="add-btn">Add</button>
-            </div>
-            
-            <div class="buttons">
-                <button class="filter-btn active" data-filter="all">All</button>
-                <button class="filter-btn" data-filter="active">Active</button>
-                <button class="filter-btn" data-filter="completed">Completed</button>
-            </div>
-
-            <p class="empty">No tasks yet. Add one above!</p>
-
-            <ul id="todo-list">
-            </ul>
-            <div class="footer">
-                <span id="task-count">0 of 0 tasks completed</span>
-                <button id="clear-completed">Clear completed</button>
-            </div>
-            
-            <div class="brand">Powered by <a href="http//">Pinecone academy</a></div>
+            <input type="text" id="todo-input" placeholder="Add a new task...">
+            <button id="add-btn">Add</button>
         </div>
+
+        <div class="filters">
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="active">Active</button>
+            <button class="filter-btn" data-filter="completed">Completed</button>
+        </div>
+
+        <ul id="todo-list">
+            </ul>
+        
+        <div class="task-count">
+            <span id="task-count">0 of 0 tasks completed</span>
+            <button id="clear-completed">clear-completed</button>
+        </div>
+
+        <p id="empty">No tasks yet. Add one above!</p>
+        
+        <footer class="footer">
+            Powered by <a href="#">Pinecone academy</a>
+        </footer>
     </div>
 
     <script src="index.js"></script>
+
 </body>
 </html>
