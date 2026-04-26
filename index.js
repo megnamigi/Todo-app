@@ -1,18 +1,20 @@
-const input = document.getElementById('todo-input');
-const addBtn = document.getElementById('add-btn');
-const todoList = document.getElementById('todo-list');
-const taskCount = document.getElementById('task-count');
-const clearBtn = document.getElementById('empty');
-const filterBtns = document.querySelectorAll('.filter-btn');
+let todos = [];
+// DOM
+let input = document.getElementById('todo-input');
+let addBtn = document.getElementById('add-btn');
+let todoList = document.getElementById('todo-list');
+let taskCountSpan = document.getElementById('task-count');
+let clearBtn = document.getElementById('clear-completed');
+let emptyMsg = document.getElementById('empty');
+let filterBtns = document.querySelectorAll('.filter-btn');
 
-let todos = []; 
-
+// Task
 function addTodo() {
-    const text = input.value.trim();
+    let text = input.value.trim();
     if (text !== "") {
-        const newTodo = {
+        let newTodo = {
             id: Date.now(),
-            text: text,
+            taskName: text,
             completed: false
         };
         todos.push(newTodo);
@@ -22,60 +24,103 @@ function addTodo() {
 }
 
 function renderTodos(filter = 'all') {
-    todoList.innerHTML = "";
-    
-    const filteredTodos = todos.filter(todo => {
-        if (filter === 'active') return !todo.completed;
-        if (filter === 'completed') return todo.completed;
-        return true;
-    });
+    todoList.innerHTML = ""; 
 
-    filteredTodos.forEach(todo => {
-        const li = document.createElement('li');
-        li.className = `todo-item ${todo.completed ? 'completed' : ''}`;
-        li.innerHTML = `
-            <div>
-                <input type="checkbox" ${todo.completed ? 'checked' : ''} onchange="toggleTodo(${todo.id})">
-                <span>${todo.text}</span>
-            </div>
-            <button class="delete-btn" onclick="deleteTodo(${todo.id})">Delete</button>
-        `;
+    // task-count
+    let taskCountDiv = document.querySelector('.task-count');
+        //хоосон үед
+    if (todos.length === 0) {
+        emptyMsg.style.display = "block";
+        taskCountDiv.style.display = "none";
+    } else {
+        // өгөгдөлтэй үкд ажиллах
+        emptyMsg.style.display = "none";     
+        taskCountDiv.style.display = "flex";
+    }
+
+    for (let i = 0; i < todos.length; i++) {
+        let todo = todos[i];
+
+        // Filter
+        if (filter === 'active' && todo.completed) continue;
+        if (filter === 'completed' && !todo.completed) continue;
+
+        let li = document.createElement('li');
+        li.className = "todo-item";
+        if (todo.completed) li.classList.add('completed');
+
+        let leftDiv = document.createElement('div');
+        
+        let checkbox = document.createElement('input');
+        checkbox.type = "checkbox";
+        checkbox.checked = todo.completed;
+        checkbox.onclick = function() {
+            todo.completed = checkbox.checked;
+            renderTodos(); 
+        };
+
+        let span = document.createElement('span');
+        span.innerText = todo.taskName;
+        if (todo.completed) span.style.textDecoration = "line-through";
+
+        // Delete нэмэх
+        let deleteBtn = document.createElement('button');
+        deleteBtn.className = "delete-btn";
+        deleteBtn.innerText = "Delete";
+        deleteBtn.onclick = function() {
+            let newTodos = [];
+            for (let j = 0; j < todos.length; j++) {
+                if (todos[j].id !== todo.id) {
+                    newTodos.push(todos[j]);
+                }
+            }
+            todos = newTodos;
+            renderTodos();
+        };
+
+        leftDiv.appendChild(checkbox);
+        leftDiv.appendChild(span);
+        li.appendChild(leftDiv);
+        li.appendChild(deleteBtn);
+        
         todoList.appendChild(li);
-    });
+    }
 
     updateCount();
 }
-
-window.toggleTodo = (id) => {
-    todos = todos.map(todo => todo.id === id ? {...todo, completed: !todo.completed} : todo);
-    renderTodos();
-};
-
-window.deleteTodo = (id) => {
-    todos = todos.filter(todo => todo.id !== id);
-    renderTodos();
-};
-
+// task-count шинэчлэх үед
 function updateCount() {
-    const completedCount = todos.filter(t => t.completed).length;
-    taskCount.innerText = `${completedCount} of ${todos.length} tasks completed`;
+    let completedCount = 0;
+    for (let i = 0; i < todos.length; i++) {
+        if (todos[i].completed === true) {
+            completedCount++;
+        }
+    }
+    if (taskCountSpan) {
+        taskCountSpan.innerText = completedCount + " of " + todos.length + " tasks completed";
+    }
 }
-
-clearBtn.onclick = () => {
-    todos = todos.filter(t => !t.completed);
-    renderTodos();
-};
-
-
-filterBtns.forEach(btn => {
-    btn.onclick = () => {
-        document.querySelector('.filter-btn.active').classList.remove('active');
-        btn.classList.add('active');
-        renderTodos(btn.dataset.filter);
-    };
-});
 
 addBtn.onclick = addTodo;
 input.onkeypress = (e) => { if (e.key === 'Enter') addTodo(); };
 
+clearBtn.onclick = function() {
+    let activeTodos = [];
+    for (let i = 0; i < todos.length; i++) {
+        if (!todos[i].completed) activeTodos.push(todos[i]);
+    }
+    todos = activeTodos;
+    renderTodos();
+};
 
+for (let i = 0; i < filterBtns.length; i++) {
+    filterBtns[i].onclick = function() {
+        for (let j = 0; j < filterBtns.length; j++) {
+            filterBtns[j].classList.remove('active');
+        }
+        this.classList.add('active');
+        renderTodos(this.getAttribute('data-filter'));
+    };
+}
+
+renderTodos();
